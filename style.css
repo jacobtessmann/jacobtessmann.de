@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "OOTheran-Bold";
+  src: url("fonts/OOTheran-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+}
+
 html {
   font-size: min(1.44vh, 0.411vw + 1.029vh, 2.24vw);
 }
@@ -5,7 +12,7 @@ html {
 * { box-sizing: border-box; margin: 0; }
 
 body {
-  font: 700 1.35rem/1.1 "TeX Gyre Heros", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font: 700 1.35rem/1.1 "OOTheran-Bold";
   color: rgba(0, 0, 0, 0.85);
 }
 
