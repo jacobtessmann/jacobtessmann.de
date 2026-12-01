@@ -17,6 +17,7 @@ body {
 }
 
 h1, h2 { font: inherit; }
+h1 .name { font-feature-settings: "ss01" 1; }
 a { color: inherit; text-decoration: none; }
 a:hover { opacity: 0.6; }
 .muted { color: rgba(0, 0, 0, 0.25); }
