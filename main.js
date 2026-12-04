@@ -3,15 +3,14 @@ let current = 0;
 let timer;
 
 function next() {
-  slides.forEach((s) => s.classList.remove('prev'));
-  slides[current].classList.replace('active', 'prev');
+  slides[current].classList.remove('active');
   current = (current + 1) % slides.length;
   slides[current].classList.add('active');
 }
 
 function restart() {
   clearInterval(timer);
-  timer = setInterval(next, 2500);
+  timer = setInterval(next, 1000);
 }
 
 document.querySelector('.slideshow').addEventListener('click', () => { next(); restart(); });
