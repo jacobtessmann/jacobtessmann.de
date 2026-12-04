@@ -61,6 +61,7 @@ footer p + p { margin-top: 1.1em; }
   body { font-size: 1.5rem; }
   main, #cv { padding: 1.72rem; }
   .columns { grid-template-columns: 1fr; gap: 2.2em; }
+  #cv dl, #cv dl.narrow { grid-template-columns: 13ch 1fr; }
 }
 @media (min-aspect-ratio: 2/3) and (max-height: 500px) {
   html { font-size: 2.88vh; }
