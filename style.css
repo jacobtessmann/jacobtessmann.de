@@ -23,8 +23,14 @@ a:hover { opacity: 0.6; }
 .muted { color: rgba(0, 0, 0, 0.25); }
 img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 
-main {
+body {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
   padding: 2rem;
   display: flex;
   flex-direction: column;
@@ -46,20 +52,15 @@ figcaption { margin-top: 0.4em; text-align: right; }
 footer { margin-top: 2.5em; padding-bottom: 0.3em; }
 footer p + p { margin-top: 1.1em; }
 
-#cv {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  padding: 2rem;
-  pointer-events: none;
-}
-#cv > * { pointer-events: auto; }
+#cv { padding: 2rem 2rem 0; }
 #cv dl + h2 { margin-top: 1.1em; }
 #cv dl { display: grid; grid-template-columns: 3fr 9fr; }
 #cv dl.narrow { grid-template-columns: 3fr 4fr 5fr; }
 
 @media (max-aspect-ratio: 4/5), (min-aspect-ratio: 2/3) and (max-height: 500px) {
   body { font-size: 1.5rem; }
-  main, #cv { padding: 1.72rem; }
+  main { padding: 1.72rem; }
+  #cv { padding: 1.72rem 1.72rem 0; }
   .columns { grid-template-columns: 1fr; gap: 2.2em; }
   #cv dl, #cv dl.narrow { grid-template-columns: 13ch 1fr; }
 }
