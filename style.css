@@ -51,7 +51,7 @@ main {
 .slideshow .active img {
   opacity: 1;
   filter: none;
-  transition: opacity 0.45s, filter 0.77s;
+  transition: opacity 0.8s, filter 1.4s;
   transition-timing-function: cubic-bezier(0, 0.68, 0.58, 1);
 }
 .slideshow .prev img { opacity: 1; filter: none; }

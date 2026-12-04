@@ -11,7 +11,7 @@ function next() {
 
 function restart() {
   clearInterval(timer);
-  timer = setInterval(next, 1000);
+  timer = setInterval(next, 2500);
 }
 
 document.querySelector('.slideshow').addEventListener('click', () => { next(); restart(); });
