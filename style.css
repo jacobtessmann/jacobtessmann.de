@@ -40,7 +40,25 @@ main {
 
 .slideshow { display: grid; cursor: pointer; }
 .slideshow figure { grid-area: 1 / 1; visibility: hidden; }
-.slideshow figure.active { visibility: visible; }
+.slideshow figure.active { visibility: visible; z-index: 1; }
+.slideshow figure.prev { visibility: visible; }
+.slideshow figure.prev figcaption { visibility: hidden; }
+
+.slideshow img {
+  opacity: 0;
+  filter: brightness(69%) hue-rotate(200deg) saturate(345%) contrast(157%);
+}
+.slideshow .active img {
+  opacity: 1;
+  filter: none;
+  transition: opacity 0.45s, filter 0.77s;
+  transition-timing-function: cubic-bezier(0, 0.68, 0.58, 1);
+}
+.slideshow .prev img { opacity: 1; filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slideshow .active img { transition: none; }
+}
 figcaption { margin-top: 0.4em; text-align: right; }
 
 footer { margin-top: 2.5em; padding-bottom: 0.3em; }

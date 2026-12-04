@@ -3,7 +3,8 @@ let current = 0;
 let timer;
 
 function next() {
-  slides[current].classList.remove('active');
+  slides.forEach((s) => s.classList.remove('prev'));
+  slides[current].classList.replace('active', 'prev');
   current = (current + 1) % slides.length;
   slides[current].classList.add('active');
 }
