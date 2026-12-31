@@ -53,17 +53,16 @@ footer { margin-top: 2.5em; padding-bottom: 0.3em; }
 footer p + p { margin-top: 1.1em; }
 
 #cv { padding: 2rem 2rem 0; }
-#cv ul { list-style: none; padding: 0; }
-#cv ul + h2 { margin-top: 1.1em; }
-#cv dl { display: grid; grid-template-columns: 3fr 9fr; }
-#cv dl.narrow { grid-template-columns: 3fr 4fr 5fr; }
+#cv p { max-width: 58%; }
+#cv a { white-space: nowrap; }
+#cv p + h2 { margin-top: 1.1em; }
 
 @media (max-aspect-ratio: 4/5), (min-aspect-ratio: 2/3) and (max-height: 500px) {
   body { font-size: 1.5rem; }
   main { padding: 1.72rem; }
   #cv { padding: 1.72rem 1.72rem 0; }
   .columns { grid-template-columns: 1fr; gap: 2.2em; }
-  #cv dl, #cv dl.narrow { grid-template-columns: 13ch 1fr; }
+  #cv p { max-width: none; }
 }
 @media (min-aspect-ratio: 2/3) and (max-height: 500px) {
   html { font-size: 2.88vh; }
