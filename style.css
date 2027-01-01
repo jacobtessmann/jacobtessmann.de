@@ -21,8 +21,8 @@ h1 .name { font-feature-settings: "ss01" 1; }
 a { color: inherit; text-decoration: none; }
 
 @media (hover: hover) {
-  a { transition: color 2s; }
-  a:hover { color: #0000FF; }
+  a, .word { transition: color 2s; }
+  a:hover, .word:hover { color: #0000FF; }
 }
 
 #cv-toggle {
@@ -81,16 +81,4 @@ footer p + p { margin-top: 1.1em; }
 }
 @media (min-aspect-ratio: 2/3) and (max-height: 500px) {
   html { font-size: 2.88vh; }
-}
-
-@media (hover: hover) {
-  .flash:hover { animation: flash 0.9s step-end infinite; }
-}
-@keyframes flash {
-  0%      { color: #FF0000; }
-  33.333% { color: #00FF00; }
-  66.666% { color: #0000FF; }
-}
-@media (hover: hover) and (prefers-reduced-motion: reduce) {
-  .flash:hover { animation: none; color: #FF0000; }
 }

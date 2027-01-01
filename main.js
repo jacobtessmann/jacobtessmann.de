@@ -27,3 +27,27 @@ document.getElementById('cv-toggle').addEventListener('click', (e) => {
 document.addEventListener('click', (e) => {
   if (!cv.contains(e.target)) cv.hidden = true;
 });
+
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+  acceptNode: (n) =>
+    n.parentElement.closest('a, .muted, script') || !/[\p{L}\p{N}]/u.test(n.textContent)
+      ? NodeFilter.FILTER_REJECT
+      : NodeFilter.FILTER_ACCEPT,
+});
+const textNodes = [];
+while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+textNodes.forEach((node) => {
+  const frag = document.createDocumentFragment();
+  node.textContent.split(/(\s+)/).forEach((part) => {
+    if (/[\p{L}\p{N}]/u.test(part)) {
+      const span = document.createElement('span');
+      span.className = 'word';
+      span.textContent = part;
+      frag.appendChild(span);
+    } else if (part) {
+      frag.appendChild(document.createTextNode(part));
+    }
+  });
+  node.replaceWith(frag);
+});
