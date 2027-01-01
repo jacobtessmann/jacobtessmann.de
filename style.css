@@ -18,13 +18,28 @@ body {
 
 h1, h2 { font: inherit; }
 h1 .name { font-feature-settings: "ss01" 1; }
-a { color: inherit; text-decoration: none; transition: color 2s; }
-a:hover { color: #0000FF; }
+a { color: inherit; text-decoration: none; }
+
+@media (hover: hover) {
+  a { transition: color 2s; }
+  a:hover { color: #0000FF; }
+}
+
+#cv-toggle {
+  display: inline-block;
+  padding: 0.5em;
+  margin: -0.5em;
+}
+#cv-toggle, #cv-toggle:hover {
+  color: rgba(0, 0, 0, 0.25);
+  transition: none;
+}
 .muted { color: rgba(0, 0, 0, 0.25); }
 img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 
 body {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -68,15 +83,14 @@ footer p + p { margin-top: 1.1em; }
   html { font-size: 2.88vh; }
 }
 
-.flash:hover {
-  opacity: 1;
-  animation: flash 0.9s step-end infinite;
+@media (hover: hover) {
+  .flash:hover { animation: flash 0.9s step-end infinite; }
 }
 @keyframes flash {
   0%      { color: #FF0000; }
   33.333% { color: #00FF00; }
   66.666% { color: #0000FF; }
 }
-@media (prefers-reduced-motion: reduce) {
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
   .flash:hover { animation: none; color: #FF0000; }
 }
